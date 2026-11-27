@@ -2,15 +2,15 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, ExternalLink, Images } from 'lucide-react'
 import { Github } from './icons'
 import { useState } from 'react'
-import { projects } from '../data/projects'
+import { projects, moreBuilds } from '../data/projects'
 import { useLightbox } from './Lightbox'
 import { Reveal, SectionHead } from './shared'
 
 const filters = ['All', 'Machine Learning', 'Hackathon builds', 'Systems & Data']
 const groups = {
-  'Machine Learning': ['fyp', 'stroke', 'lucid'],
-  'Hackathon builds': ['lucid', 'bantuan', 'vivavoice', 'juristwin', 'scam'],
-  'Systems & Data': ['rust', 'dbs', 'fyp'],
+  'Machine Learning': ['fyp', 'squadro', 'ember', 'stroke', 'rally', 'hazechain', 'lucid'],
+  'Hackathon builds': ['campuspulse', 'jimatmakan', 'ember', 'squadro', 'lucid', 'bantuan', 'recallguard', 'hazechain', 'saksi', 'rally', 'darkfactory', 'vivavoice', 'juristwin', 'scam'],
+  'Systems & Data': ['fyp', 'campuspulse', 'jimatmakan', 'ember', 'recallguard', 'saksi', 'rust', 'dbs'],
 }
 
 function Gallery({ p }) {
@@ -86,6 +86,18 @@ export default function Projects() {
             {list.map((p, i) => <Project key={p.id} p={p} featured={f === 'All' && i === 0} />)}
           </AnimatePresence>
         </motion.div>
+        <Reveal className="more-builds-head">
+          <div className="eyebrow">More builds</div>
+          <h3>{moreBuilds.length} smaller things I've shipped, mostly at hackathons.</h3>
+        </Reveal>
+        <div className="more-builds">
+          {moreBuilds.map((b) => (
+            <a className="card more-build" key={b.title} href={b.url} target="_blank" rel="noreferrer">
+              <div className="more-build-top"><span className="more-build-emoji">{b.emoji}</span><div><b>{b.title}</b><small>{b.event}</small></div><ExternalLink size={14} className="more-build-link" /></div>
+              <p>{b.blurb}</p>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )

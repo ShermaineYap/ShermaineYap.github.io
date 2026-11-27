@@ -1,10 +1,21 @@
 export const experience = [
   {
+    role: 'Member',
+    org: 'Google Developer Group on Campus APU',
+    period: 'Sep 2026 – Present',
+    emoji: '🌐',
+    bullets: [
+      'APU Cloud Innovation Hackathon 2026: 3rd Place out of 91 teams with CampusPulse, a team of Gemini agents that plans classrooms and switches off air-conditioning in empty rooms.',
+      'DevFest Kuala Lumpur 2026 at Sunway University: tracks on building and securing AI agents, and built Semak Dulu for the Deriv challenge in the Vibing Lounge.',
+      'Google Data Center Student Hackathon 2026: Runner-Up and Best Teamwork, and interviewed by Google about the event.',
+    ],
+  },
+  {
     role: 'STEAM Development Executive (Part-time)',
     org: 'SIM Education Group',
-    period: 'Jul 2026 – Present',
+    period: 'Jul – Nov 2026',
     emoji: '🎤',
-    bullets: ['Speak at STEAM Exploration Camps for primary and secondary schools across the Klang Valley, getting students excited about science and tech.'],
+    bullets: ['Spoke at STEAM Exploration Camps for primary and secondary schools across the Klang Valley, including SMK Sultan Abdul Samad, getting students excited about science and tech.'],
   },
   {
     role: 'Robotics Intern',
@@ -34,7 +45,7 @@ export const education = [
     degree: 'BSc (Hons) Computer Science in Data Analytics',
     school: 'Asia Pacific University · dual award with De Montfort University, UK',
     period: 'Nov 2024 – Oct 2026',
-    grade: 'CGPA 3.69 / 4.00',
+    grade: 'CGPA 3.74 / 4.00',
     emoji: '🎓',
   },
   {
@@ -55,8 +66,7 @@ export const education = [
 
 export const activities = [
   { emoji: '👩‍💻', title: 'ACM-W Asia Pacific Scholar Cohort 2026', sub: 'Celebration of Women in Computing (APCWiC), Monash University Malaysia' },
-  { emoji: '🌐', title: 'Google Developer Group on Campus APU', sub: 'Member, 2026 – present' },
-  { emoji: '📐', title: 'Peer Leader, Adapted Classwide Peer Tutoring', sub: 'APU School of Mathematics, 2022 – 2023' },
+    { emoji: '📐', title: 'Peer Leader, Adapted Classwide Peer Tutoring', sub: 'APU School of Mathematics, 2022 – 2023' },
   { emoji: '🏸', title: 'Women\'s Doubles Champion', sub: 'Unity in Motion Inter-University Tournament 2024 · APU Merdeka Tournament 2026' },
   { emoji: '🏀', title: 'School basketball & badminton teams', sub: 'MSSD district bronze medals in both' },
 ]

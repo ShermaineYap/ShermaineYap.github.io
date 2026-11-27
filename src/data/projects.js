@@ -49,6 +49,121 @@ export const projects = [
     ],
   },
   {
+    id: 'campuspulse',
+    title: 'CampusPulse: AI agents that cut wasted campus cooling',
+    context: 'APU Cloud Innovation Hackathon 2026 · 3rd Place of 91 teams',
+    period: 'Nov 2026',
+    emoji: '❄️',
+    accent: 'teal',
+    summary:
+      'Every APU student has walked into an empty classroom with the AC already on. CampusPulse reads APU\'s real timetable, plans the next teaching day\'s rooms and air-conditioning hours, tests the plan in a digital twin, and lets a team of Gemini agents switch the AC and check it worked. Risky changes wait for Estates to approve.',
+    tags: ['Gemini', 'Google Cloud Run', 'BigQuery', 'Pub/Sub', 'MQTT', 'ESP32', 'SciPy (HiGHS)', 'Python'],
+    links: [{ label: 'GitHub', url: 'https://github.com/ShermaineYap/APU-Cloud-Innovation-Hackathon-2026' }],
+    metrics: [
+      { value: '41%', label: 'of a week\'s cooling energy went to empty rooms' },
+      { value: '~40%', label: 'cooling energy saved on a typical teaching day' },
+      { value: '3rd', label: 'out of 91 teams' },
+    ],
+    details: [
+      'It runs on APU\'s real teaching week: 20 real rooms and their actual classes from the public timetable feed. Plenty of classes with one or two intakes turned out to be booked into 120 to 200-seat auditoriums.',
+      'Press Plan tomorrow and it decides rather than listing tips. It predicts each class\'s head count and the hourly Kuala Lumpur temperature, assigns rooms with a mixed-integer program (least cooling energy, every class fits, labs stay labs), schedules each room\'s AC around its classes, and proves the saving in a digital twin in kWh, ringgit and CO₂.',
+      'One Gemini orchestrator delegates to specialist agents (investigator, controller, SQL analyst, planner, brief writer), but rule-based guards sit around it: a policy guard decides whether a change happens now or waits for a person, a verifier re-reads the room after every action, and a checker rejects any number the engine did not supply. People set the goals, the solver decides, and Gemini connects the two.',
+      'The IoT side is real too: an ESP32 sensor node (also runnable on the free Wokwi simulator) reports CO₂, temperature and motion over MQTT and receives the AC commands back.',
+    ],
+    gallery: [
+      { src: 'campus-1-dashboard', caption: 'The Today screen: the morning brief, four key figures and the floor plan replayed at Wednesday 14:00.' },
+      { src: 'campus-2-autopilot', caption: 'Autopilot: tomorrow\'s plan saves 564 kWh (42%), with each room change marked automatic or needing approval.' },
+    ],
+  },
+  {
+    id: 'jimatmakan',
+    title: 'JimatMakan: a budget meal planner on real grocery prices',
+    context: 'NextSpark Hacks 2026 · 5th Place, solo',
+    period: 'Oct 2026',
+    emoji: '🍛',
+    accent: 'amber',
+    summary:
+      '"What can I cook this week for RM50?" JimatMakan plans a week of everyday Malaysian dishes for students and families using the government\'s daily-collected grocery prices (KPDN PriceCatcher via OpenDOSM), then turns the plan into a shopping trip to one or two shops near you.',
+    tags: ['Python', 'Streamlit', 'pandas', 'SciPy (HiGHS MILP)', 'Plotly', 'OpenDOSM', 'pytest'],
+    links: [
+      { label: 'Live demo', url: 'https://jimatmakan.streamlit.app' },
+      { label: 'GitHub', url: 'https://github.com/ShermaineYap/NextSpark-Hack' },
+    ],
+    metrics: [
+      { value: '~560k', label: 'price observations for the Klang Valley' },
+      { value: '29', label: 'Malaysian dishes costed at today\'s prices' },
+      { value: '<1 s', label: 'to solve a week\'s plan' },
+    ],
+    details: [
+      'The government sends officers into more than 1,000 shops and collects over 2 million prices a month, but publishes them as raw parquet files. The official app answers "where is this item cheapest?"; nobody answered "what can I actually cook this week for the money I have?".',
+      'Every ingredient in 29 everyday dishes is mapped to a PriceCatcher item code, so each dish has a real cost today. An integer linear programme then picks one dish per meal to maximise vegetables and variety within your budget, and a coverage search turns it into a realistic trip to at most N shops, re-solving if the real trip breaks the budget.',
+      'A price watch flags any ingredient that moved more than 10% against last month, and you can just type "RM60 for 2 people, 5 days, no beef" in English or Malay.',
+    ],
+    gallery: [
+      { src: 'jimat-1-plan', caption: 'The weekly plan: ten meals for two people on RM56.34, priced in Petaling.' },
+      { src: 'jimat-2-shopping', caption: 'The shopping trip: the whole week from one shop, with quantities and prices.' },
+      { src: 'jimat-3-prices', caption: 'Price watch: ingredients in the plan that moved by more than 10% since last month.' },
+    ],
+  },
+  {
+    id: 'ember',
+    title: 'Ember Almanac: 26 years of NASA fire data in one calendar',
+    context: 'NASA Space Apps Challenge 2026 · Galactic Problem Solver',
+    period: 'Nov 2026',
+    emoji: '🔥',
+    accent: 'rose',
+    summary:
+      'A raw hotspot map can\'t tell you whether this month is unusual. Ember Almanac harmonises 26 years of NASA FIRMS active-fire detections from two different satellite sensors, MODIS and VIIRS, into one consistent burning-activity calendar for the Southeast Asia haze region and Argentina, and answers "is this normal for this place?".',
+    tags: ['Python', 'pandas', 'NASA FIRMS', 'MODIS', 'VIIRS', 'JavaScript', 'D3', 'Leaflet'],
+    links: [
+      { label: 'Live app', url: 'https://shermaineyap.github.io/Nasa-Hack-2026/' },
+      { label: 'GitHub', url: 'https://github.com/ShermaineYap/Nasa-Hack-2026' },
+    ],
+    metrics: [
+      { value: '6.1×', label: 'typical October burning in the haze region, October 2026' },
+      { value: '0.986', label: 'R², harmonised vs MODIS, region × month' },
+      { value: '−0.4%', label: 'bias after harmonisation (raw VIIRS: +223%)' },
+    ],
+    details: [
+      'The two sensors see fire very differently: VIIRS has 375 m pixels against MODIS\'s 1 km, so raw VIIRS reports about three times more fire for the same burning. I count unique 1 km cell-days instead of pixels, then convert VIIRS to MODIS-equivalent with factors fitted per land-cover type and calendar month.',
+      'The factors are fitted on 2012 to 2019 only, because the Terra and Aqua satellites stopped orbit maintenance and their overpass times drifted after that. I measured the drift rather than assuming it: Terra\'s detections fell from 0.93 to 0.60 of expected after 2020.',
+      'The app is a static site with no server or API key. Pick any area (a town, your location, a drawn box or a GeoJSON polygon) and you get a percentile, the ratio to a typical month, the rank across 26 years, a calendar view and a one-click briefing. The same pipeline transfers to Argentina with similar accuracy.',
+    ],
+    gallery: [
+      { src: 'ember-1-overview', caption: 'October 2026 in the haze region: 6.1× its typical October, the 3rd highest in 26 years.' },
+      { src: 'ember-2-calendar', caption: 'The "vs. typical month" calendar: 2015, 2006 and October 2026 stand out.' },
+      { src: 'ember-3-trend', caption: 'Long-term trend: the harmonised record against raw MODIS and raw VIIRS.' },
+    ],
+  },
+  {
+    id: 'squadro',
+    title: 'Squadro Match Lab: badminton match intelligence for coaches',
+    context: 'AQX Sports Analytics Data Bowl 4.0 · solo',
+    period: 'Oct 2026',
+    emoji: '🏸',
+    accent: 'violet',
+    summary:
+      'Pick any two players or pairs from the BWF World Tour and get an audited win probability, the seven factors behind it, an updated probability after game 1, the odds of winning a 16-entry draw, and a scouting profile. It runs my final year project\'s champion model, frozen before it ever saw 2025 or 2026, entirely in the browser.',
+    tags: ['Python', 'scikit-learn', 'Logistic regression', 'Glicko-2', 'Bootstrap intervals', 'JavaScript'],
+    links: [
+      { label: 'Live demo', url: 'https://shermaineyap.github.io/squadro-match-lab/' },
+      { label: 'GitHub', url: 'https://github.com/ShermaineYap/squadro-match-lab' },
+    ],
+    metrics: [
+      { value: '0.798 → 0.901', label: 'ROC-AUC on 2026, before the match vs after game 1' },
+      { value: '10,852', label: 'unseen matches behind six coaching findings' },
+      { value: '+3.3 pts', label: 'how much home players beat the model' },
+    ],
+    details: [
+      'Because the model scores every fixture both ways round and averages in log-odds, everything identical for both sides cancels out. What is left is a short weighted sum of differences, which is why it can run in plain JavaScript. The build script asserts that the browser version reproduces the original Python model exactly.',
+      'The findings come with 95% bootstrap intervals that resample whole tournaments: a three-game match costs you 3.1 points of win probability in the next round, 82.5% of game-1 winners take the match, men\'s singles is the hardest event to call, and upsets peak in finals.',
+    ],
+    gallery: [
+      { src: 'squadro-1-predict', caption: 'Predict: a win probability broken into seven plain-English factors.' },
+      { src: 'squadro-2-evidence', caption: 'Evidence: audit metrics on both unseen seasons, calibration and a live reproduction check.' },
+    ],
+  },
+  {
     id: 'stroke',
     title: 'Next-Stroke Forecasting with Deep Learning',
     context: 'Optimisation & Deep Learning · individual assignment',
@@ -128,6 +243,125 @@ export const projects = [
       { src: 'bantuan-3-nearmiss', caption: 'A near miss: eBelia Rahmah, RM 200 e-wallet credit, missed because age must be 20 or under.' },
       { src: 'bantuan-4-mobile', caption: 'The same flow on a phone.' },
     ],
+  },
+  {
+    id: 'recallguard',
+    title: 'RecallGuard: from medicine recall to an action plan',
+    context: 'GenAI Open Agent Hackathon 2026 · Team Invictus · final round, 61st of 108',
+    period: 'Oct 2026',
+    emoji: '💊',
+    accent: 'teal',
+    summary:
+      'When Malaysia\'s drug regulator recalls a medicine, a pharmacy chain has 24 hours to find every outlet that still holds it or has already sold it. The same batch is written four different ways across the regulator\'s notice, inventory, tills and supplier records. RecallGuard is five agents that turn a recall notice into an action plan for every outlet.',
+    tags: ['Zetaris', 'NVIDIA Nemotron', 'Postgres', 'FastAPI', 'Streamlit', 'Docker', 'Multi-agent'],
+    links: [{ label: 'GitHub', url: 'https://github.com/ZerathETZN/GENAIhacks' }],
+    metrics: [
+      { value: '108 of 546', label: 'submissions that reached final judging' },
+      { value: '4 of 26', label: 'findings rejected by the Critic agent in a live scan' },
+    ],
+    details: [
+      'Instead of writing four connectors and a pile of cleaning scripts, we pointed Zetaris at three Postgres databases and the supplier\'s REST API, normalised the batch numbers once in its semantic layer, and gave the agents a single view to query. The Planner even discovers the sources from the catalogue, so it stops if one is missing rather than guessing.',
+      'My favourite part is the Critic agent. It doesn\'t trust the matches the other agents made: it re-runs its own query on the raw tables, so a matching mistake can\'t confirm itself.',
+      'I did the product and delivery side: the API, CLI, Docker setup, the Streamlit UI and the demo video. Built with Ethan Tan and Ng Kai Kit.',
+    ],
+    gallery: [],
+  },
+  {
+    id: 'hazechain',
+    title: 'HazeChain: satellite-verified peat-fire evidence on Ethereum',
+    context: 'IEEE ClimateChain Global Hackathon 2026',
+    period: 'Oct 2026',
+    emoji: '🛰️',
+    accent: 'amber',
+    summary:
+      'Satellites already see every fire; what fails is what happens next. HazeChain turns NASA VIIRS detections into fire events, works out whether each fire started inside a concession or spread in, anchors the evidence on Ethereum so nobody can edit it later, and pays communities only when the satellites confirm their land stayed fire-free.',
+    tags: ['Python', 'LightGBM', 'NASA FIRMS', 'Solidity', 'Hardhat', 'Ethereum Sepolia', 'Merkle trees'],
+    links: [
+      { label: 'Live dashboard', url: 'https://shermaineyap.github.io/hazechain-IEEEHack/' },
+      { label: 'GitHub', url: 'https://github.com/ShermaineYap/hazechain-IEEEHack' },
+    ],
+    metrics: [
+      { value: '58,466', label: 'fire detections in Central Kalimantan, 17–24 Oct 2026' },
+      { value: '152 of 260', label: 'concessions confirmed fire-free' },
+      { value: '0.826', label: 'ROC-AUC, next-week fire risk on an unseen season' },
+    ],
+    details: [
+      'Each day\'s evidence rows are hashed into a SHA-256 Merkle root and written once to an EvidenceRegistry contract that can never be overwritten. A FireFreeEscrow contract holds a funder\'s money per polygon per season: no confident ignition pays the community, a confident ignition sends the money to a fire-suppression pool.',
+      'Anyone can rebuild a day\'s Merkle root in the browser and check that a single row belongs, with no wallet needed. Both contracts are verified on Sepolia.',
+    ],
+    gallery: [
+      { src: 'hazechain-1-dashboard', caption: 'The dashboard: one week of fires in Central Kalimantan, attributed to concessions and peat.' },
+      { src: 'hazechain-2-architecture', caption: 'How it works: ingest, AI attribution, anchor on-chain, then pay or slash.' },
+    ],
+  },
+  {
+    id: 'saksi',
+    title: 'SAKSI: witness-validated secret sharing',
+    context: 'Mathematics for Systems Security hackathon · cryptographic track',
+    period: 'Nov 2026',
+    emoji: '🔑',
+    accent: 'violet',
+    summary:
+      'SAKSI splits a master key into n shares: any t rebuild it, and any t − 1 reveal nothing. Every share also carries one-time witness tags that the other custodians check, so a forged, tampered or replayed share is rejected and the cheater is named. There is no cipher or hash in the key path, so every guarantee holds even against a quantum adversary.',
+    tags: ['Rust', 'WebAssembly', 'Python', 'Finite fields', 'Reed–Solomon', 'Next.js', 'LaTeX'],
+    links: [
+      { label: 'Live demo', url: 'https://saksi-gamma.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/ShermaineYap/saksi' },
+    ],
+    metrics: [
+      { value: '0.0%', label: 'wrong keys under active attack (plain Shamir: fooled 81.9–100%)' },
+      { value: '13 pages', label: 'paper with proofs and experiments' },
+    ],
+    details: [
+      'The maths runs over the Mersenne prime field GF(2¹²⁷ − 1) in a constant-time Rust core compiled to WebAssembly, with a Python reference implementation as the test oracle.',
+      'Every number is measured by an attack harness rather than claimed: bit flips, share replacement, substitution, replay and a bad dealer. Plain Shamir secret sharing was fooled 81.9% to 100% of the time; SAKSI returned a wrong key 0% of the time and named the cheater every time. The paper also shows where it stops: with a dishonest majority, a well-formed wrong key gets through, which is the expected bound.',
+    ],
+    gallery: [
+      { src: 'saksi-1-flow', caption: 'The protocol: deal shares and tags, two-round reveal, vote, then decode or locate the cheater.' },
+      { src: 'saksi-2-forgery', caption: 'Measured forgery rate against field size tracks the theoretical 1/p.' },
+    ],
+  },
+  {
+    id: 'rally',
+    title: 'Rally: play badminton against my deep learning model',
+    context: 'AWS Student Builder Challenge',
+    period: 'Nov 2026',
+    emoji: '🎮',
+    accent: 'rose',
+    summary:
+      'My next-stroke model, turned into a game. You play a rally against a GRU trained on 22,349 professional strokes, and the model locks in a guess for your next shot before you choose. It runs entirely in the browser, learns your habits as you play, and finished matches go to a serverless leaderboard on AWS.',
+    tags: ['PyTorch', 'GRU', 'JavaScript', 'AWS Amplify', 'API Gateway', 'Lambda', 'DynamoDB', 'CloudFormation'],
+    links: [{ label: 'GitHub', url: 'https://github.com/ShermaineYap/AWS-Student-Builder-Challenge' }],
+    metrics: [
+      { value: '94.0%', label: 'top-3 accuracy on 9,909 held-out shots' },
+      { value: '0.0001', label: 'max difference between my JavaScript GRU and PyTorch' },
+    ],
+    details: [
+      'There is no ML library and no inference server: I exported the weights to JSON and wrote the GRU forward pass in plain JavaScript. Alongside the pro model it keeps a tally of what you play after each shot and leans on it more as evidence grows, because humans fall into habits quickly.',
+      'The backend is one CloudFormation template: API Gateway, a Lambda that rejects impossible scores, and a single DynamoDB item updated atomically. A budget alarm at US$1 a month means a viral link can\'t become a surprise bill, and the game still plays if the API is down.',
+    ],
+    gallery: [{ src: 'rally-1-architecture', caption: 'How it fits together: offline training, Amplify hosting and the serverless leaderboard.' }],
+  },
+  {
+    id: 'darkfactory',
+    title: 'Dark Factory: a four-agent software factory',
+    context: 'WeAreDevelopers × BAND hackathon · solo',
+    period: 'Oct 2026',
+    emoji: '🏭',
+    accent: 'teal',
+    summary:
+      'I designed a team of four AI agents (foreman, auditor, builder, verifier) that built a restaurant reservation service stage by stage from one starting message, with no human input after it. The organisers shared only part of the tests, so the agents had to build to the written spec.',
+    tags: ['Multi-agent', 'BAND', 'Claude', 'Docker', 'API testing', 'Browser testing'],
+    links: [{ label: 'GitHub', url: 'https://github.com/ShermaineYap/WeAreDevelopers-x-BAND' }],
+    metrics: [
+      { value: '2 h 28 m', label: 'for all four stages, one dispatch' },
+      { value: '218/218', label: 'API tests passing, plus 39/39 browser tests' },
+    ],
+    details: [
+      'Review changed the work twice: the verifier rejected a search page that labelled a closed day "no times left" instead of "closed", and the auditor caught a recurring-reservation bug the verifier had accepted. Each was fixed in one round.',
+      'The final checks went beyond the shipped tests: the replanning logic matched brute force on 1,800 random cases, 12 simultaneous plan changes produced exactly one success, and 50 concurrent requests produced no server errors.',
+    ],
+    gallery: [],
   },
   {
     id: 'vivavoice',
@@ -273,4 +507,40 @@ export const projects = [
       { src: 'dbs-3-views', caption: 'Role-specific views over the customer and account tables.' },
     ],
   },
+]
+
+// Smaller builds, shown as a compact grid under the project cards.
+export const moreBuilds = [
+  { emoji: '🩸', title: 'Bila Derma', event: 'Personal project · Nov 2026', blurb: 'Forecasts Malaysia\'s blood donations 16 weeks ahead from MOH open data and tells you the week your donation is needed most. Retrains itself daily on GitHub Actions.', url: 'https://github.com/ShermaineYap/bila-derma' },
+  { emoji: '🌫️', title: 'HazeCast MY', event: 'Neural Storm 2026 · Nov 2026', blurb: 'Forecasts which air-quality stations will be unhealthy 24 and 48 hours ahead and writes a plain-language bulletin.', url: 'https://hazecast-my.streamlit.app' },
+  { emoji: '🍲', title: 'Cukup', event: 'Green Shift Hacks 2026 · Nov 2026', blurb: 'Tells a nasi campur stall how many portions to cook tomorrow. Cut the surplus needed from 71% to 39% in a backtest.', url: 'https://github.com/ShermaineYap/Green-Shift-Hacks' },
+  { emoji: '🦟', title: 'Fasa', event: 'DSH Hacks V2 · Nov 2026', blurb: 'A dengue critical-phase companion that follows the MOH warning signs and reads blood results from a photo.', url: 'https://dsh-hacks-v2-jade.vercel.app' },
+  { emoji: '🌊', title: 'JagaSungai', event: 'AWS Strands SDK · Nov 2026', blurb: 'An agent that watches upstream river gauges and writes verified flood briefs for cut-off communities.', url: 'https://youtu.be/aWROx7sH9GU' },
+  { emoji: '🚗', title: 'Saksi Jalan', event: 'STEM2Connect AI Hackathon · Nov 2026', blurb: 'Dashcam photo to a police-ready vehicle description, trained on Malaysian cars like the Myvi, Axia, Bezza and Saga.', url: 'https://huggingface.co/spaces/Shermaine526/saksi-jalan' },
+  { emoji: '💼', title: 'KerjaCheck', event: 'STEMergent Hacks 2026 · Nov 2026', blurb: 'Paste a part-time job offer and see the job-scam and money-mule red flags marked like an exam paper.', url: 'https://kerjacheck.vercel.app' },
+  { emoji: '🥊', title: 'ScamSparring', event: 'Build Your First AI App · Nov 2026', blurb: 'Practise walking away from a job scam against an AI recruiter that talks like real scammers.', url: 'https://scam-sparring.vercel.app' },
+  { emoji: '🔎', title: 'Semak Mesej', event: 'Global AI Builder\'s Challenge · Nov 2026', blurb: 'Highlights the exact words in a suspicious message that use a known scam tactic. Never says a message is "safe".', url: 'https://github.com/ShermaineYap/semak-mesej' },
+  { emoji: '🛑', title: 'Semak Dulu', event: 'DevFest KL 2026 · Deriv Challenge', blurb: 'Checks a message claiming to be from "support" for scam signs before you click or reply.', url: 'https://shermaineyap.github.io/gdg-deriv' },
+  { emoji: '🏮', title: 'Lantern', event: 'Qodefest Hack 2026 · Nov 2026', blurb: 'A Chrome extension that scores the links in your chat green, amber or red before you open them. Team of four.', url: 'https://github.com/ShermaineYap/Qodefest-Hack-2026' },
+  { emoji: '🌳', title: 'TapLine', event: 'Learn AR with SPECS · Nov 2026', blurb: 'Draws the correct rubber-tapping cut on the tree itself for new tappers working before dawn. Snap Spectacles.', url: 'https://youtu.be/H8fdvysExc4' },
+  { emoji: '🥽', title: 'Eyeline', event: 'Meta VR Start Developer Competition · Nov 2026', blurb: 'Rehearse a talk to nine VR listeners who lean in when you look at them and drift to their phones when you don\'t.', url: 'https://github.com/ShermaineYap/eyeline' },
+  { emoji: '✋', title: 'Brek', event: 'Remote Control AI Hackathon · Nov 2026', blurb: 'Holds an AI agent to the plan you approved: anything outside the contract is held and explained in one sentence.', url: 'https://remote-control-ai-hack.vercel.app' },
+  { emoji: '📒', title: 'CloseCrew', event: 'Global AI Hackathon, Devcon 2026', blurb: 'Six agents that do a small business\'s month-end close, with an auditor that proves the books balance to the cent.', url: 'https://github.com/ShermaineYap/closecrew' },
+  { emoji: '💳', title: 'Unhappy Path', event: 'PayPal AI Hackathon 2026 · solo', blurb: 'An AI agent that crash-tests your PayPal checkout with declines, forged webhooks and tampered prices.', url: 'https://unhappy-path.vercel.app' },
+  { emoji: '📞', title: 'ScamShield MY', event: 'Next Byte Hacks V5 · Oct 2026', blurb: 'Listens to a suspicious call on speaker and tells a senior to hang up. 6 of 6 scripted scams flagged.', url: 'https://github.com/ShermaineYap/Next-Byte-Hack' },
+  { emoji: '👵', title: 'Jaga', event: 'Oct 2026', blurb: 'A private scam guardian on Telegram that checks names, numbers and links against official Malaysian alert lists.', url: 'https://github.com/ShermaineYap/jaga' },
+  { emoji: '🎙️', title: 'TakeTheFloor', event: '305 EmpowHER Edition · Oct 2026', blurb: 'Meeting equity analytics: who held the floor, who got cut off, whose ideas were credited to someone else.', url: 'https://takethefloor.streamlit.app' },
+  { emoji: '🎤', title: 'TourSmith', event: 'Qloo Agentic Hackathon · Oct 2026', blurb: 'An AI tour manager for performers that picks cities, openers and venues from Qloo\'s taste graph.', url: 'https://github.com/ShermaineYap/Qloo-Agentic-Hack' },
+  { emoji: '📅', title: 'Plans for WhatsApp', event: 'Hack to the Future · Oct 2026', blurb: 'Turns "fri?" "can\'t" "sat?" into one live plan inside the group chat, on the device.', url: 'https://shermaineyap.github.io/Hack-to-the-Future' },
+  { emoji: '🔁', title: 'Downstream', event: 'GitLab Life After Code · Oct 2026', blurb: 'A GitLab Duo flow that takes a dbt change from issue to live dashboard with lineage review and auto-rollback.', url: 'https://github.com/ShermaineYap/Life-After-Code-Hack' },
+  { emoji: '🍳', title: 'BoilGuard', event: 'OpenCV AI Competition 2026', blurb: 'A range-hood camera that predicts a boil-over and lowers the heat. Prevented all 40 in a held-out test.', url: 'https://github.com/ShermaineYap/OpenCV-AI-Hack' },
+  { emoji: '⏰', title: 'Patience', event: 'AWS Builder Center Weekend Challenge', blurb: 'A schedule_wakeup tool on EventBridge Scheduler that lets an agent come back later and finish the job.', url: 'https://github.com/ShermaineYap/Weekend-Challenge-Give-your-Agent-a-Tool' },
+  { emoji: '🏠', title: 'BanjirSiap', event: 'AWS Zero to Shipped · Oct 2026', blurb: 'Flood readiness and rescue coordination for Malaysian neighbourhoods, in four languages.', url: 'https://d1auxcg6lvocbo.cloudfront.net' },
+  { emoji: '👶', title: 'Swaddle', event: 'Amazon Alexa+ hackathon · Oct 2026', blurb: 'An MCP server that lets parents log feeds, nappies and sleep by voice and predicts the next feed.', url: 'https://github.com/ShermaineYap/Swaddle-AmazonDevHack' },
+  { emoji: '🧕', title: 'Sopan', event: 'YouCam API Hackathon · Oct 2026', blurb: 'Hijab-aware virtual try-on that keeps the shopper\'s own tudung (16/16 renders vs 6/16).', url: 'https://sopan-steel.vercel.app' },
+  { emoji: '🐛', title: 'GlitchGym', event: 'Glitchathon 2026 · Oct 2026', blurb: 'A debugging coach that breaks working code on purpose so students learn to fix it. 48 tests.', url: 'https://glitchgym.streamlit.app' },
+  { emoji: '💬', title: 'Rejoin', event: 'Taskforge Hackathon 2026 · Oct 2026', blurb: 'Turns a WhatsApp export into a personal catch-up: what was asked of you and what was decided.', url: 'https://shermaineyap.github.io/Taskforge-Hack' },
+  { emoji: '📄', title: 'Baca Dulu', event: 'Build With AI: Basics · Oct 2026', blurb: 'Decodes a Malaysian job offer letter: take-home pay after EPF, SOCSO and tax, plus clauses that could cost you.', url: 'https://github.com/ShermaineYap/Build-with-Ai-Hack' },
+  { emoji: '🧪', title: 'DevPulse', event: 'IBM Bob 2.0 Hackathon · Sep 2026', blurb: 'We hid 22 security bugs in two apps and graded IBM Bob\'s fixes against an answer key it never saw.', url: 'https://ibm-bob-2-hack.vercel.app' },
+  { emoji: '🧠', title: 'AI4Alzheimer\'s', event: 'Hack4Health · Feb 2026', blurb: 'A CPU-only deep learning ensemble for Alzheimer\'s screening that flags uncertain cases for a clinician.', url: 'https://github.com/ShermaineYap/ai4alzheimers-hackathon' },
 ]

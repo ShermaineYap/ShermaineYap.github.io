@@ -1,4 +1,5 @@
 import { Award, Medal, Trophy } from 'lucide-react'
+import { useState } from 'react'
 import { hackathons } from '../data/hackathons'
 import { useLightbox } from './Lightbox'
 import { Reveal, SectionHead } from './shared'
@@ -7,7 +8,10 @@ const tierIcon = { win: <Trophy size={13} />, place: <Medal size={13} />, entry:
 
 export default function Hackathons() {
   const open = useLightbox()
-  const withCert = hackathons.filter((h) => h.cert)
+  const [view, setView] = useState('highlights')
+  const highlights = hackathons.filter((h) => h.tier !== 'entry' || h.cert)
+  const shown = view === 'all' ? hackathons : highlights
+  const withCert = shown.filter((h) => h.cert)
   const items = withCert.map((h) => ({ src: `/certs/${h.cert}.jpg`, title: h.name, sub: h.result }))
   const wins = hackathons.filter((h) => h.tier === 'win').length
   const places = hackathons.filter((h) => h.tier === 'place').length
@@ -21,8 +25,12 @@ export default function Hackathons() {
           <div className="hack-stat"><b>{places}</b> finalist / recognised</div>
           <div className="hack-stat"><b>1</b> global championship</div>
         </Reveal>
+        <Reveal className="proj-filter">
+          <button className={`pill-btn ${view === 'highlights' ? 'active' : ''}`} onClick={() => setView('highlights')}>Results & certificates ({highlights.length})</button>
+          <button className={`pill-btn ${view === 'all' ? 'active' : ''}`} onClick={() => setView('all')}>Every entry ({hackathons.length})</button>
+        </Reveal>
         <div className="hack-tl">
-          {hackathons.map((h, i) => {
+          {shown.map((h, i) => {
             const idx = withCert.indexOf(h)
             return (
               <Reveal className={`hack-row tier-${h.tier} ${i % 2 ? 'right' : ''}`} key={h.name + h.date} delay={0.05}>
@@ -34,7 +42,7 @@ export default function Hackathons() {
                     : <div className="thumb placeholder">{h.tier === 'win' ? '🏆' : '🎯'}</div>}
                   <div>
                     <div className="hack-name">{h.name}</div>
-                    <div className="hack-org">{h.org}</div>
+                    {h.org && <div className="hack-org">{h.org}</div>}
                     <div className="hack-result">{tierIcon[h.tier]} {h.result}</div>
                     {h.note && <div className="hack-note">{h.note}</div>}
                   </div>
