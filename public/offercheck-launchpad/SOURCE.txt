@@ -1,0 +1,1 @@
+Built copy of OfferCheck (LaunchPad Hacks version). Source: https://github.com/ShermaineYap/offercheck/tree/launchpad
